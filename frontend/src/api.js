@@ -1,4 +1,10 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+// Get API_URL from environment or show configuration error
+const rawApiUrl = import.meta.env.API_URL;
+if (!rawApiUrl) {
+  throw new Error("API_URL environment variable is not configured. Set it in your environment before building.");
+}
+// Remove trailing slash to prevent duplicate slashes
+const API_URL = rawApiUrl.endsWith("/") ? rawApiUrl.slice(0, -1) : rawApiUrl;
 
 export async function getConfig() {
   const r = await fetch(`${API_URL}/config`);

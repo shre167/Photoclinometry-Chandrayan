@@ -31,4 +31,7 @@ function apiProxyPlugin(targetHost = "127.0.0.1", targetPort = 8000) {
 export default defineConfig({
   plugins: [react(), apiProxyPlugin()],
   server: { port: 5173 },
+  define: {
+    "import.meta.env.API_URL": JSON.stringify(process.env.API_URL || ""),
+  },
 });
