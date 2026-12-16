@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: moontrace-backend
+    runtime: python
+    region: oregon
+    plan: standard
+    pythonVersion: 3.11
+    
+    # Build
+    buildCommand: pip install -r backend/requirements.txt
+    
+    # Start command
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    
+    # Environment variables
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+    
+    # Routes
+    routes:
+      - path: /api
+        destination: http://localhost:8000/api
