@@ -24,6 +24,7 @@ cors_origins = [
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174",
     "https://moontrace-frontend.vercel.app",
+    "https://photoclinometry-chandrayan.vercel.app",
 ]
 
 app.add_middleware(
