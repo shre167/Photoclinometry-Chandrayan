@@ -3,13 +3,8 @@ name: Frontend Build
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/frontend-build.yml'
   pull_request:
     branches: [ main ]
-    paths:
-      - 'frontend/**'
 
 jobs:
   build:
@@ -36,3 +31,6 @@ jobs:
     - name: Build
       working-directory: ./frontend
       run: npm run build
+    
+    - name: Verify build output
+      run: test -d frontend/dist && echo "Build successful" || exit 1

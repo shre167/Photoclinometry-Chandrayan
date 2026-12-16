@@ -3,13 +3,8 @@ name: Backend Build
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/backend-build.yml'
   pull_request:
     branches: [ main ]
-    paths:
-      - 'backend/**'
 
 jobs:
   build:
@@ -37,3 +32,7 @@ jobs:
     - name: Verify FastAPI app
       working-directory: ./backend
       run: python -c "from app.main import app; print('FastAPI app loaded successfully')"
+    
+    - name: Check for syntax errors
+      working-directory: ./backend
+      run: python -m py_compile app/main.py app/pipeline.py app/trace.py
