@@ -1,17 +1,14 @@
 {
-  "buildCommand": "cd frontend && npm run build",
+  "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
   "framework": "vite",
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://moontrace-backend.onrender.com/api/:path*"
+      "destination": "https://moontrace-backend.onrender.com/:path*"
     }
   ],
   "env": {
     "VITE_API_URL": "@vite_api_url"
-  },
-  "envFile": [
-    ".env.production"
-  ]
+  }
 }

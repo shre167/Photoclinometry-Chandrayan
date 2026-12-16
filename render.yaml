@@ -10,14 +10,10 @@ services:
     buildCommand: pip install -r backend/requirements.txt
     
     # Start command
-    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    workingDirectory: backend
     
     # Environment variables
     envVars:
       - key: PYTHON_VERSION
         value: 3.11
-    
-    # Routes
-    routes:
-      - path: /api
-        destination: http://localhost:8000/api
