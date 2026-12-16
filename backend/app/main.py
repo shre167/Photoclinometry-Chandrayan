@@ -24,19 +24,22 @@ cors_origins = [
     "http://localhost:5174",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174",
-    "https://photoclinometry-chandrayan.vercel.app",
-    "https://photoclinometry-chandrayan-pmzq7in5g-shreya-samals-projects.vercel.app",
 ]
 
-# Allow Vercel preview URLs with regex: photoclinometry-chandrayan-*.shreya-samals-projects.vercel.app
-cors_origin_regex = r"https://photoclinometry-chandrayan-[a-zA-Z0-9]+(-shreya-samals-projects)?\.vercel\.app"
+# Allow production and preview domains
+# Production: https://photoclinometry-chandrayan.vercel.app
+# Preview: https://photoclinometry-chandrayan-{random_id}-shreya-samals-projects.vercel.app
+cors_origin_regex = (
+    r"https://(photoclinometry-chandrayan\.vercel\.app|"
+    r"photoclinometry-chandrayan-[a-z0-9]+-shreya-samals-projects\.vercel\.app)"
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_origin_regex=cors_origin_regex,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["*"],  # Allow all methods including OPTIONS
     allow_headers=["*"],
 )
 
