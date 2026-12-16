@@ -2,6 +2,7 @@ import io, uuid, zipfile
 from pathlib import Path
 from collections import OrderedDict
 from typing import List, Optional
+import re
 
 import cv2
 import numpy as np
@@ -23,15 +24,19 @@ cors_origins = [
     "http://localhost:5174",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174",
-    "https://moontrace-frontend.vercel.app",
     "https://photoclinometry-chandrayan.vercel.app",
+    "https://photoclinometry-chandrayan-pmzq7in5g-shreya-samals-projects.vercel.app",
 ]
+
+# Allow Vercel preview URLs with regex: photoclinometry-chandrayan-*.shreya-samals-projects.vercel.app
+cors_origin_regex = r"https://photoclinometry-chandrayan-[a-zA-Z0-9]+(-shreya-samals-projects)?\.vercel\.app"
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origin_regex=cors_origin_regex,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
